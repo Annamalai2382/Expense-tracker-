@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <style>
+    body{font-family:Arial;margin:20px;background:#eef}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border:1px solid #333;padding:6px;text-align:left}
+    .card{background:#fff;padding:15px;margin:10px 0;border:1px solid #ccc}
+  </style>
+</head>
+<body>
+<h2>👨‍💼 Admin Panel</h2>
+<div class="card">
+  <table>
+    <thead><tr><th>User</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody id="users"></tbody>
+  </table>
+</div>
+<script>
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+
+function renderAdmin(){
+  let html="";
+  users.forEach(u=>{
+    if(u.role!=="admin"){
+      html+=`<tr><td>${u.u}</td><td>${u.approved?"✅ Approved":"❌ Pending"}</td>
+      <td><button onclick="approve('${u.u}',true)">Approve</button>
+      <button onclick="approve('${u.u}',false)">Reject</button></td></tr>`;
+    }
+  });
+  document.getElementById("users").innerHTML=html||"<tr><td colspan=3>No users</td></tr>";
+}
+renderAdmin();
+
+function approve(name,ok){let u=users.find(x=>x.u==name);u.approved=ok;save();renderAdmin();}
+function save(){localStorage.setItem("users",JSON.stringify(users));}
+</script>
+</body>
+</html>
